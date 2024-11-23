@@ -20,7 +20,7 @@ class ShowAllLayers(inkex.Effect):
 * `import inkex`: Imports the `inkex` module, which provides the necessary functions for interacting with Inkscape.
 * `import datetime`: Imports the `datetime` module, which is used for logging timestamps.
 * `class ShowAllLayers(inkex.Effect)`: Defines the extension class, inheriting from `inkex.Effect`.
-* * `__init__(self)`: Initializes the extension and sets up logging.
+  * `__init__(self)`: Initializes the extension and sets up logging.
 
 
 ### Main Function (`effect()`)
@@ -47,10 +47,10 @@ class ShowAllLayers(inkex.Effect):
 
 * `effect(self)`: This is the main function that is executed when the extension is run.
   * Logs the start of the function call with the extension name and timestamp.
-* * Gets the root element of the SVG document (`svg`).
-* * Calls the `get_all_layers()` function to make all layers visible.
-* * Saves the changes to the SVG document using `self.document.write()`.
-* * Logs the end of the function call with a double newline.
+  * Gets the root element of the SVG document (`svg`).
+  * Calls the `get_all_layers()` function to make all layers visible.
+  * Saves the changes to the SVG document using `self.document.write()`.
+  * Logs the end of the function call with a double newline.
 
 ### Recursive Layer Traversal (`get_all_layers()`)
 
@@ -78,4 +78,20 @@ class ShowAllLayers(inkex.Effect):
                 self.get_all_layers(element)
 ```
 
+* `get_all_layers(self, svg)`: This function recursively traverses the SVG document to find and make all layers visible.
+  * Iterates through each child element of the given `svg` element.
+  * Checks if the element is a layer by looking for the `inkscape:groupmode="layer"` attribute.
+  * If it's a layer, it gets the layer's label and checks its current visibility by examining the `style` attribute.
+  * Sets the `style` attribute to `display:inline;` to make the layer visible.
+  * Calls itself recursively to process any child elements of the layer, ensuring that all sub-layers are also made visible.
 
+
+### Logging Function (`print_to_log()`)
+```python
+def print_to_log(self, message):
+        """Prints a message to the log file if logging is enabled."""
+        if self.enable_logging:
+            with open(self.log_file, 'a') as f:
+                f.write(message + '\n')
+```
+* `print_to_log(self, message)`: This function writes messages to the log file if logging is enabled.
