@@ -46,7 +46,7 @@ class ShowAllLayers(inkex.Effect):
 ```
 
 * `effect(self)`: This is the main function that is executed when the extension is run.
-** Logs the start of the function call with the extension name and timestamp.
+  * Logs the start of the function call with the extension name and timestamp.
 * * Gets the root element of the SVG document (`svg`).
 * * Calls the `get_all_layers()` function to make all layers visible.
 * * Saves the changes to the SVG document using `self.document.write()`.
